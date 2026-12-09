@@ -20,7 +20,9 @@ jobs:
       - run: |
           dotnet tool install --global SchemaMagic
           mkdir public
-          schemamagic PortfolioDbContext.cs --output public/index.html
+          schemamagic PortfolioDbContext.cs --output index.html
+          cp Output/index.html public/index.html
+          test -s public/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
