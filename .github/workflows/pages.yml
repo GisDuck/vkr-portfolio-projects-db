@@ -7,6 +7,9 @@ permissions:
   contents: read
   pages: write
   id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -14,16 +17,31 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-node@v4
         with:
-          dotnet-version: '9.0.x'
-      - run: |
-          dotnet tool install --global SchemaMagic
-          mkdir public
-          schemamagic PortfolioDbContext.cs --output index.html
-          cp Output/index.html public/index.html
-          test -s public/index.html
+          node-version: '22'
+      - name: Generate and validate schema
+        run: |
+          node scripts/generate-diagram.mjs
+          git diff --exit-code -- schema.drawdb.json
+      - name: Fetch drawDB
+        run: |
+          git init drawdb
+          git -C drawdb remote add origin https://github.com/drawdb-io/drawdb.git
+          git -C drawdb fetch --depth 1 origin 479a1c6852ff137e07493ac253ae51138b8efff9
+          git -C drawdb checkout --detach FETCH_HEAD
+      - name: Configure drawDB for Pages
+        run: node scripts/configure-drawdb.mjs drawdb
+      - name: Build drawDB
+        working-directory: drawdb
+        env:
+          HUSKY: '0'
+        run: |
+          npm ci
+          npm run build -- --base /vkr-portfolio-projects-db/
+          test -s dist/index.html
+          test -s dist/schema.drawdb.json
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: public
+          path: drawdb/dist
       - uses: actions/deploy-pages@v4

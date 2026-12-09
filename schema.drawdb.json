@@ -1,0 +1,1882 @@
+{
+  "title": "Portfolio Projects — PostgreSQL",
+  "database": "postgresql",
+  "tables": [
+    {
+      "id": "users",
+      "name": "users",
+      "x": 40,
+      "y": 720,
+      "width": 280,
+      "fields": [
+        {
+          "id": "users.id",
+          "name": "id",
+          "type": "BIGSERIAL",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "users.name",
+          "name": "name",
+          "type": "VARCHAR",
+          "size": 150,
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "users.avatar_url",
+          "name": "avatar_url",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "users.profile_fields",
+          "name": "profile_fields",
+          "type": "JSONB",
+          "default": "'{}'::jsonb",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "users.status",
+          "name": "status",
+          "type": "VARCHAR",
+          "size": 20,
+          "default": "active",
+          "check": "status IN ('active', 'blocked', 'deleted')",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CHECK (status IN ('active', 'blocked', 'deleted'))"
+        },
+        {
+          "id": "users.created_at",
+          "name": "created_at",
+          "type": "TIMESTAMPTZ",
+          "default": "CURRENT_TIMESTAMP",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "users.last_login_at",
+          "name": "last_login_at",
+          "type": "TIMESTAMPTZ",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "indices": [],
+      "uniqueConstraints": [],
+      "comment": "",
+      "color": "#175e7a",
+      "locked": false,
+      "collapsed": false
+    },
+    {
+      "id": "oauth_identity",
+      "name": "oauth_identity",
+      "x": 40,
+      "y": 40,
+      "width": 280,
+      "fields": [
+        {
+          "id": "oauth_identity.id",
+          "name": "id",
+          "type": "BIGSERIAL",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "oauth_identity.user_id",
+          "name": "user_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "oauth_identity.provider",
+          "name": "provider",
+          "type": "VARCHAR",
+          "size": 50,
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "oauth_identity.subject_id",
+          "name": "subject_id",
+          "type": "VARCHAR",
+          "size": 255,
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "oauth_identity.created_at",
+          "name": "created_at",
+          "type": "TIMESTAMPTZ",
+          "default": "CURRENT_TIMESTAMP",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "indices": [],
+      "uniqueConstraints": [
+        {
+          "id": 0,
+          "name": "uq_oauth_identity_provider_subject",
+          "fields": [
+            "provider",
+            "subject_id"
+          ]
+        }
+      ],
+      "comment": "",
+      "color": "#175e7a",
+      "locked": false,
+      "collapsed": false
+    },
+    {
+      "id": "user_role",
+      "name": "user_role",
+      "x": 40,
+      "y": 1400,
+      "width": 280,
+      "fields": [
+        {
+          "id": "user_role.user_id",
+          "name": "user_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "user_role.role",
+          "name": "role",
+          "type": "VARCHAR",
+          "size": 30,
+          "default": "",
+          "check": "role IN ('user', 'author', 'administrator')",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CHECK (role IN ('user', 'author', 'administrator'))"
+        },
+        {
+          "id": "user_role.granted_by",
+          "name": "granted_by",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "user_role.granted_at",
+          "name": "granted_at",
+          "type": "TIMESTAMPTZ",
+          "default": "CURRENT_TIMESTAMP",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "indices": [],
+      "uniqueConstraints": [],
+      "comment": "",
+      "color": "#175e7a",
+      "locked": false,
+      "collapsed": false
+    },
+    {
+      "id": "consent_record",
+      "name": "consent_record",
+      "x": 40,
+      "y": 2080,
+      "width": 280,
+      "fields": [
+        {
+          "id": "consent_record.id",
+          "name": "id",
+          "type": "BIGSERIAL",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "consent_record.user_id",
+          "name": "user_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "consent_record.type",
+          "name": "type",
+          "type": "VARCHAR",
+          "size": 50,
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "consent_record.document_version",
+          "name": "document_version",
+          "type": "VARCHAR",
+          "size": 50,
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "consent_record.granted_at",
+          "name": "granted_at",
+          "type": "TIMESTAMPTZ",
+          "default": "CURRENT_TIMESTAMP",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "consent_record.revoked_at",
+          "name": "revoked_at",
+          "type": "TIMESTAMPTZ",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "consent_record.ip",
+          "name": "ip",
+          "type": "INET",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "consent_record.user_agent",
+          "name": "user_agent",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "indices": [],
+      "uniqueConstraints": [],
+      "comment": "CHECK (revoked_at IS NULL OR revoked_at >= granted_at)",
+      "color": "#175e7a",
+      "locked": false,
+      "collapsed": false
+    },
+    {
+      "id": "category",
+      "name": "category",
+      "x": 760,
+      "y": 40,
+      "width": 280,
+      "fields": [
+        {
+          "id": "category.id",
+          "name": "id",
+          "type": "BIGSERIAL",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "category.name",
+          "name": "name",
+          "type": "VARCHAR",
+          "size": 100,
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": true,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "indices": [],
+      "uniqueConstraints": [],
+      "comment": "",
+      "color": "#38795b",
+      "locked": false,
+      "collapsed": false
+    },
+    {
+      "id": "university",
+      "name": "university",
+      "x": 400,
+      "y": 40,
+      "width": 280,
+      "fields": [
+        {
+          "id": "university.id",
+          "name": "id",
+          "type": "BIGSERIAL",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "university.name",
+          "name": "name",
+          "type": "VARCHAR",
+          "size": 100,
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": true,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "university.created_by",
+          "name": "created_by",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "indices": [],
+      "uniqueConstraints": [],
+      "comment": "",
+      "color": "#175e7a",
+      "locked": false,
+      "collapsed": false
+    },
+    {
+      "id": "supervisor",
+      "name": "supervisor",
+      "x": 1120,
+      "y": 40,
+      "width": 280,
+      "fields": [
+        {
+          "id": "supervisor.id",
+          "name": "id",
+          "type": "BIGSERIAL",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "supervisor.name",
+          "name": "name",
+          "type": "VARCHAR",
+          "size": 100,
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": true,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "supervisor.created_by",
+          "name": "created_by",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "indices": [],
+      "uniqueConstraints": [],
+      "comment": "",
+      "color": "#8c5d34",
+      "locked": false,
+      "collapsed": false
+    },
+    {
+      "id": "tag",
+      "name": "tag",
+      "x": 1480,
+      "y": 40,
+      "width": 280,
+      "fields": [
+        {
+          "id": "tag.id",
+          "name": "id",
+          "type": "BIGSERIAL",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "tag.name",
+          "name": "name",
+          "type": "VARCHAR",
+          "size": 100,
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": true,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "tag.created_by",
+          "name": "created_by",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "indices": [],
+      "uniqueConstraints": [],
+      "comment": "",
+      "color": "#7662a0",
+      "locked": false,
+      "collapsed": false
+    },
+    {
+      "id": "project",
+      "name": "project",
+      "x": 760,
+      "y": 720,
+      "width": 280,
+      "fields": [
+        {
+          "id": "project.id",
+          "name": "id",
+          "type": "BIGSERIAL",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "project.owner_id",
+          "name": "owner_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "project.title",
+          "name": "title",
+          "type": "VARCHAR",
+          "size": 200,
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "project.cover_asset_id",
+          "name": "cover_asset_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "project.category_id",
+          "name": "category_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "project.description",
+          "name": "description",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "project.problem_description",
+          "name": "problem_description",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "project.solution_description",
+          "name": "solution_description",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "project.university_id",
+          "name": "university_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "project.supervisor_id",
+          "name": "supervisor_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "project.academic_year",
+          "name": "academic_year",
+          "type": "SMALLINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "project.status",
+          "name": "status",
+          "type": "VARCHAR",
+          "size": 20,
+          "default": "draft",
+          "check": "status IN ('draft', 'published', 'archived')",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CHECK (status IN ('draft', 'published', 'archived'))"
+        },
+        {
+          "id": "project.published_at",
+          "name": "published_at",
+          "type": "TIMESTAMPTZ",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "project.archived_at",
+          "name": "archived_at",
+          "type": "TIMESTAMPTZ",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "project.hidden_at",
+          "name": "hidden_at",
+          "type": "TIMESTAMPTZ",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "project.updated_at",
+          "name": "updated_at",
+          "type": "TIMESTAMPTZ",
+          "default": "CURRENT_TIMESTAMP",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "indices": [
+        {
+          "id": 0,
+          "name": "idx_project_id_category_id",
+          "fields": [
+            "id",
+            "category_id"
+          ],
+          "unique": false
+        }
+      ],
+      "uniqueConstraints": [],
+      "comment": "CHECK (academic_year IS NULL OR academic_year BETWEEN 1900 AND 2200)",
+      "color": "#38795b",
+      "locked": false,
+      "collapsed": false
+    },
+    {
+      "id": "project_participant",
+      "name": "project_participant",
+      "x": 400,
+      "y": 720,
+      "width": 280,
+      "fields": [
+        {
+          "id": "project_participant.id",
+          "name": "id",
+          "type": "BIGSERIAL",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "project_participant.project_id",
+          "name": "project_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "project_participant.user_id",
+          "name": "user_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "project_participant.role_title",
+          "name": "role_title",
+          "type": "VARCHAR",
+          "size": 150,
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "project_participant.contribution_text",
+          "name": "contribution_text",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "project_participant.invite_status",
+          "name": "invite_status",
+          "type": "VARCHAR",
+          "size": 20,
+          "default": "pending",
+          "check": "invite_status IN ('pending', 'accepted', 'declined', 'revoked')",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CHECK (invite_status IN ('pending', 'accepted', 'declined', 'revoked'))"
+        },
+        {
+          "id": "project_participant.invited_at",
+          "name": "invited_at",
+          "type": "TIMESTAMPTZ",
+          "default": "CURRENT_TIMESTAMP",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "project_participant.accepted_at",
+          "name": "accepted_at",
+          "type": "TIMESTAMPTZ",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "indices": [],
+      "uniqueConstraints": [
+        {
+          "id": 0,
+          "name": "uq_project_participant",
+          "fields": [
+            "project_id",
+            "user_id"
+          ]
+        }
+      ],
+      "comment": "",
+      "color": "#175e7a",
+      "locked": false,
+      "collapsed": false
+    },
+    {
+      "id": "asset",
+      "name": "asset",
+      "x": 1120,
+      "y": 720,
+      "width": 280,
+      "fields": [
+        {
+          "id": "asset.id",
+          "name": "id",
+          "type": "BIGSERIAL",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "asset.uploader_id",
+          "name": "uploader_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "asset.type",
+          "name": "type",
+          "type": "VARCHAR",
+          "size": 20,
+          "default": "",
+          "check": "type IN ('image', 'video', 'audio', 'pdf', 'glb')",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CHECK (type IN ('image', 'video', 'audio', 'pdf', 'glb'))"
+        },
+        {
+          "id": "asset.mime_type",
+          "name": "mime_type",
+          "type": "VARCHAR",
+          "size": 150,
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "asset.size_bytes",
+          "name": "size_bytes",
+          "type": "BIGINT",
+          "default": "",
+          "check": "size_bytes BETWEEN 1 AND 100000000",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CHECK (size_bytes BETWEEN 1 AND 100000000)"
+        },
+        {
+          "id": "asset.storage_key",
+          "name": "storage_key",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": true,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "asset.checksum",
+          "name": "checksum",
+          "type": "VARCHAR",
+          "size": 128,
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "asset.status",
+          "name": "status",
+          "type": "VARCHAR",
+          "size": 20,
+          "default": "processing",
+          "check": "status IN ('processing', 'ready', 'failed', 'hidden')",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CHECK (status IN ('processing', 'ready', 'failed', 'hidden'))"
+        },
+        {
+          "id": "asset.created_at",
+          "name": "created_at",
+          "type": "TIMESTAMPTZ",
+          "default": "CURRENT_TIMESTAMP",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "indices": [],
+      "uniqueConstraints": [],
+      "comment": "",
+      "color": "#8c5d34",
+      "locked": false,
+      "collapsed": false
+    },
+    {
+      "id": "project_content_block",
+      "name": "project_content_block",
+      "x": 1120,
+      "y": 1400,
+      "width": 280,
+      "fields": [
+        {
+          "id": "project_content_block.id",
+          "name": "id",
+          "type": "BIGSERIAL",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "project_content_block.project_id",
+          "name": "project_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "project_content_block.block_type",
+          "name": "block_type",
+          "type": "VARCHAR",
+          "size": 20,
+          "default": "",
+          "check": "block_type IN ('text', 'image', 'video', 'audio', 'pdf', 'glb', 'link')",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CHECK (block_type IN ('text', 'image', 'video', 'audio', 'pdf', 'glb', 'link'))"
+        },
+        {
+          "id": "project_content_block.sort_order",
+          "name": "sort_order",
+          "type": "INTEGER",
+          "default": "",
+          "check": "sort_order >= 0",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CHECK (sort_order >= 0)"
+        },
+        {
+          "id": "project_content_block.text_content",
+          "name": "text_content",
+          "type": "JSONB",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "project_content_block.asset_id",
+          "name": "asset_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "project_content_block.external_url",
+          "name": "external_url",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "project_content_block.settings",
+          "name": "settings",
+          "type": "JSONB",
+          "default": "'{}'::jsonb",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "project_content_block.created_at",
+          "name": "created_at",
+          "type": "TIMESTAMPTZ",
+          "default": "CURRENT_TIMESTAMP",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "project_content_block.updated_at",
+          "name": "updated_at",
+          "type": "TIMESTAMPTZ",
+          "default": "CURRENT_TIMESTAMP",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "indices": [],
+      "uniqueConstraints": [
+        {
+          "id": 0,
+          "name": "uq_project_content_block_order",
+          "fields": [
+            "project_id",
+            "sort_order"
+          ]
+        }
+      ],
+      "comment": "CHECK ((block_type = 'text' AND text_content IS NOT NULL AND asset_id IS NULL AND external_url IS NULL)\nOR (block_type IN ('image', 'video', 'audio', 'pdf', 'glb') AND text_content IS NULL AND asset_id IS NOT NULL AND external_url IS NULL)\nOR (block_type = 'link' AND text_content IS NULL AND asset_id IS NULL AND external_url IS NOT NULL))",
+      "color": "#8c5d34",
+      "locked": false,
+      "collapsed": false
+    },
+    {
+      "id": "project_tag",
+      "name": "project_tag",
+      "x": 1480,
+      "y": 720,
+      "width": 280,
+      "fields": [
+        {
+          "id": "project_tag.project_id",
+          "name": "project_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "project_tag.tag_id",
+          "name": "tag_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "indices": [],
+      "uniqueConstraints": [],
+      "comment": "",
+      "color": "#7662a0",
+      "locked": false,
+      "collapsed": false
+    },
+    {
+      "id": "favorite_project",
+      "name": "favorite_project",
+      "x": 400,
+      "y": 1400,
+      "width": 280,
+      "fields": [
+        {
+          "id": "favorite_project.user_id",
+          "name": "user_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "favorite_project.project_id",
+          "name": "project_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "favorite_project.created_at",
+          "name": "created_at",
+          "type": "TIMESTAMPTZ",
+          "default": "CURRENT_TIMESTAMP",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "indices": [],
+      "uniqueConstraints": [],
+      "comment": "",
+      "color": "#175e7a",
+      "locked": false,
+      "collapsed": false
+    },
+    {
+      "id": "profile_section",
+      "name": "profile_section",
+      "x": 400,
+      "y": 2080,
+      "width": 280,
+      "fields": [
+        {
+          "id": "profile_section.id",
+          "name": "id",
+          "type": "BIGSERIAL",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "profile_section.owner_id",
+          "name": "owner_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "profile_section.name",
+          "name": "name",
+          "type": "VARCHAR",
+          "size": 150,
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "profile_section.description",
+          "name": "description",
+          "type": "VARCHAR",
+          "size": 500,
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "profile_section.sort_order",
+          "name": "sort_order",
+          "type": "INTEGER",
+          "default": "0",
+          "check": "sort_order >= 0",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CHECK (sort_order >= 0)"
+        },
+        {
+          "id": "profile_section.created_at",
+          "name": "created_at",
+          "type": "TIMESTAMPTZ",
+          "default": "CURRENT_TIMESTAMP",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "profile_section.updated_at",
+          "name": "updated_at",
+          "type": "TIMESTAMPTZ",
+          "default": "CURRENT_TIMESTAMP",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "indices": [],
+      "uniqueConstraints": [
+        {
+          "id": 0,
+          "name": "uq_profile_section_owner_name",
+          "fields": [
+            "owner_id",
+            "name"
+          ]
+        },
+        {
+          "id": 1,
+          "name": "uq_profile_section_owner_order",
+          "fields": [
+            "owner_id",
+            "sort_order"
+          ]
+        }
+      ],
+      "comment": "",
+      "color": "#175e7a",
+      "locked": false,
+      "collapsed": false
+    },
+    {
+      "id": "profile_section_project",
+      "name": "profile_section_project",
+      "x": 760,
+      "y": 2080,
+      "width": 280,
+      "fields": [
+        {
+          "id": "profile_section_project.section_id",
+          "name": "section_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "profile_section_project.project_id",
+          "name": "project_id",
+          "type": "BIGINT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "profile_section_project.sort_order",
+          "name": "sort_order",
+          "type": "INTEGER",
+          "default": "0",
+          "check": "sort_order >= 0",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "CHECK (sort_order >= 0)"
+        },
+        {
+          "id": "profile_section_project.added_at",
+          "name": "added_at",
+          "type": "TIMESTAMPTZ",
+          "default": "CURRENT_TIMESTAMP",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "indices": [],
+      "uniqueConstraints": [
+        {
+          "id": 0,
+          "name": "uq_profile_section_project_order",
+          "fields": [
+            "section_id",
+            "sort_order"
+          ]
+        }
+      ],
+      "comment": "",
+      "color": "#38795b",
+      "locked": false,
+      "collapsed": false
+    }
+  ],
+  "relationships": [
+    {
+      "id": "fk_oauth_identity_user_id",
+      "name": "fk_oauth_identity_user_id",
+      "startTableId": "oauth_identity",
+      "startFieldId": "oauth_identity.user_id",
+      "endTableId": "users",
+      "endFieldId": "users.id",
+      "fields": [
+        {
+          "startFieldId": "oauth_identity.user_id",
+          "endFieldId": "users.id"
+        }
+      ],
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "Cascade"
+    },
+    {
+      "id": "fk_user_role_user_id",
+      "name": "fk_user_role_user_id",
+      "startTableId": "user_role",
+      "startFieldId": "user_role.user_id",
+      "endTableId": "users",
+      "endFieldId": "users.id",
+      "fields": [
+        {
+          "startFieldId": "user_role.user_id",
+          "endFieldId": "users.id"
+        }
+      ],
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "Cascade"
+    },
+    {
+      "id": "fk_user_role_granted_by",
+      "name": "fk_user_role_granted_by",
+      "startTableId": "user_role",
+      "startFieldId": "user_role.granted_by",
+      "endTableId": "users",
+      "endFieldId": "users.id",
+      "fields": [
+        {
+          "startFieldId": "user_role.granted_by",
+          "endFieldId": "users.id"
+        }
+      ],
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "Set null"
+    },
+    {
+      "id": "fk_consent_record_user_id",
+      "name": "fk_consent_record_user_id",
+      "startTableId": "consent_record",
+      "startFieldId": "consent_record.user_id",
+      "endTableId": "users",
+      "endFieldId": "users.id",
+      "fields": [
+        {
+          "startFieldId": "consent_record.user_id",
+          "endFieldId": "users.id"
+        }
+      ],
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "Cascade"
+    },
+    {
+      "id": "fk_tag_created_by",
+      "name": "fk_tag_created_by",
+      "startTableId": "tag",
+      "startFieldId": "tag.created_by",
+      "endTableId": "users",
+      "endFieldId": "users.id",
+      "fields": [
+        {
+          "startFieldId": "tag.created_by",
+          "endFieldId": "users.id"
+        }
+      ],
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "Set null"
+    },
+    {
+      "id": "fk_university_created_by",
+      "name": "fk_university_created_by",
+      "startTableId": "university",
+      "startFieldId": "university.created_by",
+      "endTableId": "users",
+      "endFieldId": "users.id",
+      "fields": [
+        {
+          "startFieldId": "university.created_by",
+          "endFieldId": "users.id"
+        }
+      ],
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "Set null"
+    },
+    {
+      "id": "fk_supervisor_created_by",
+      "name": "fk_supervisor_created_by",
+      "startTableId": "supervisor",
+      "startFieldId": "supervisor.created_by",
+      "endTableId": "users",
+      "endFieldId": "users.id",
+      "fields": [
+        {
+          "startFieldId": "supervisor.created_by",
+          "endFieldId": "users.id"
+        }
+      ],
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "Set null"
+    },
+    {
+      "id": "fk_project_owner_id",
+      "name": "fk_project_owner_id",
+      "startTableId": "project",
+      "startFieldId": "project.owner_id",
+      "endTableId": "users",
+      "endFieldId": "users.id",
+      "fields": [
+        {
+          "startFieldId": "project.owner_id",
+          "endFieldId": "users.id"
+        }
+      ],
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "Restrict"
+    },
+    {
+      "id": "fk_project_university_id",
+      "name": "fk_project_university_id",
+      "startTableId": "project",
+      "startFieldId": "project.university_id",
+      "endTableId": "university",
+      "endFieldId": "university.id",
+      "fields": [
+        {
+          "startFieldId": "project.university_id",
+          "endFieldId": "university.id"
+        }
+      ],
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "Set null"
+    },
+    {
+      "id": "fk_project_supervisor_id",
+      "name": "fk_project_supervisor_id",
+      "startTableId": "project",
+      "startFieldId": "project.supervisor_id",
+      "endTableId": "supervisor",
+      "endFieldId": "supervisor.id",
+      "fields": [
+        {
+          "startFieldId": "project.supervisor_id",
+          "endFieldId": "supervisor.id"
+        }
+      ],
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "Set null"
+    },
+    {
+      "id": "fk_project_category_id",
+      "name": "fk_project_category_id",
+      "startTableId": "project",
+      "startFieldId": "project.category_id",
+      "endTableId": "category",
+      "endFieldId": "category.id",
+      "fields": [
+        {
+          "startFieldId": "project.category_id",
+          "endFieldId": "category.id"
+        }
+      ],
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "Restrict"
+    },
+    {
+      "id": "fk_project_cover_asset_id",
+      "name": "fk_project_cover_asset",
+      "startTableId": "project",
+      "startFieldId": "project.cover_asset_id",
+      "endTableId": "asset",
+      "endFieldId": "asset.id",
+      "fields": [
+        {
+          "startFieldId": "project.cover_asset_id",
+          "endFieldId": "asset.id"
+        }
+      ],
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "Set null"
+    },
+    {
+      "id": "fk_project_participant_project_id",
+      "name": "fk_project_participant_project_id",
+      "startTableId": "project_participant",
+      "startFieldId": "project_participant.project_id",
+      "endTableId": "project",
+      "endFieldId": "project.id",
+      "fields": [
+        {
+          "startFieldId": "project_participant.project_id",
+          "endFieldId": "project.id"
+        }
+      ],
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "Cascade"
+    },
+    {
+      "id": "fk_project_participant_user_id",
+      "name": "fk_project_participant_user_id",
+      "startTableId": "project_participant",
+      "startFieldId": "project_participant.user_id",
+      "endTableId": "users",
+      "endFieldId": "users.id",
+      "fields": [
+        {
+          "startFieldId": "project_participant.user_id",
+          "endFieldId": "users.id"
+        }
+      ],
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "Restrict"
+    },
+    {
+      "id": "fk_asset_uploader_id",
+      "name": "fk_asset_uploader_id",
+      "startTableId": "asset",
+      "startFieldId": "asset.uploader_id",
+      "endTableId": "users",
+      "endFieldId": "users.id",
+      "fields": [
+        {
+          "startFieldId": "asset.uploader_id",
+          "endFieldId": "users.id"
+        }
+      ],
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "Restrict"
+    },
+    {
+      "id": "fk_project_content_block_project_id",
+      "name": "fk_project_content_block_project_id",
+      "startTableId": "project_content_block",
+      "startFieldId": "project_content_block.project_id",
+      "endTableId": "project",
+      "endFieldId": "project.id",
+      "fields": [
+        {
+          "startFieldId": "project_content_block.project_id",
+          "endFieldId": "project.id"
+        }
+      ],
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "Cascade"
+    },
+    {
+      "id": "fk_project_content_block_asset_id",
+      "name": "fk_project_content_block_asset_id",
+      "startTableId": "project_content_block",
+      "startFieldId": "project_content_block.asset_id",
+      "endTableId": "asset",
+      "endFieldId": "asset.id",
+      "fields": [
+        {
+          "startFieldId": "project_content_block.asset_id",
+          "endFieldId": "asset.id"
+        }
+      ],
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "Cascade"
+    },
+    {
+      "id": "fk_project_tag_project_id",
+      "name": "fk_project_tag_project_id",
+      "startTableId": "project_tag",
+      "startFieldId": "project_tag.project_id",
+      "endTableId": "project",
+      "endFieldId": "project.id",
+      "fields": [
+        {
+          "startFieldId": "project_tag.project_id",
+          "endFieldId": "project.id"
+        }
+      ],
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "Cascade"
+    },
+    {
+      "id": "fk_project_tag_tag_id",
+      "name": "fk_project_tag_tag_id",
+      "startTableId": "project_tag",
+      "startFieldId": "project_tag.tag_id",
+      "endTableId": "tag",
+      "endFieldId": "tag.id",
+      "fields": [
+        {
+          "startFieldId": "project_tag.tag_id",
+          "endFieldId": "tag.id"
+        }
+      ],
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "Restrict"
+    },
+    {
+      "id": "fk_favorite_project_user_id",
+      "name": "fk_favorite_project_user_id",
+      "startTableId": "favorite_project",
+      "startFieldId": "favorite_project.user_id",
+      "endTableId": "users",
+      "endFieldId": "users.id",
+      "fields": [
+        {
+          "startFieldId": "favorite_project.user_id",
+          "endFieldId": "users.id"
+        }
+      ],
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "Cascade"
+    },
+    {
+      "id": "fk_favorite_project_project_id",
+      "name": "fk_favorite_project_project_id",
+      "startTableId": "favorite_project",
+      "startFieldId": "favorite_project.project_id",
+      "endTableId": "project",
+      "endFieldId": "project.id",
+      "fields": [
+        {
+          "startFieldId": "favorite_project.project_id",
+          "endFieldId": "project.id"
+        }
+      ],
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "Cascade"
+    },
+    {
+      "id": "fk_profile_section_owner_id",
+      "name": "fk_profile_section_owner_id",
+      "startTableId": "profile_section",
+      "startFieldId": "profile_section.owner_id",
+      "endTableId": "users",
+      "endFieldId": "users.id",
+      "fields": [
+        {
+          "startFieldId": "profile_section.owner_id",
+          "endFieldId": "users.id"
+        }
+      ],
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "Cascade"
+    },
+    {
+      "id": "fk_profile_section_project_section_id",
+      "name": "fk_profile_section_project_section_id",
+      "startTableId": "profile_section_project",
+      "startFieldId": "profile_section_project.section_id",
+      "endTableId": "profile_section",
+      "endFieldId": "profile_section.id",
+      "fields": [
+        {
+          "startFieldId": "profile_section_project.section_id",
+          "endFieldId": "profile_section.id"
+        }
+      ],
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "Cascade"
+    },
+    {
+      "id": "fk_profile_section_project_project_id",
+      "name": "fk_profile_section_project_project_id",
+      "startTableId": "profile_section_project",
+      "startFieldId": "profile_section_project.project_id",
+      "endTableId": "project",
+      "endFieldId": "project.id",
+      "fields": [
+        {
+          "startFieldId": "profile_section_project.project_id",
+          "endFieldId": "project.id"
+        }
+      ],
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "Cascade"
+    }
+  ],
+  "notes": [],
+  "subjectAreas": [],
+  "types": [],
+  "enums": [],
+  "views": [],
+  "sqlHeader": "",
+  "transform": {
+    "pan": {
+      "x": 20,
+      "y": 20
+    },
+    "zoom": 0.5
+  }
+}
