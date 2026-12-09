@@ -15,7 +15,7 @@ m=l.match(/^Ref(?: "([^"]+)")?:"([^"]+)"\."([^"]+)" [<?]+ "([^"]+)"\."([^"]+)" \
 }
 if(table||tables.length!==16||relations.length!==24)throw Error("Unexpected schema counts "+tables.length+" "+relations.length);
 for(const r of relations){for(const [t,f] of [[r.startTableId,r.startFieldId],[r.endTableId,r.endFieldId]])if(!tables.find(x=>x.id===t)?.fields.some(x=>x.id===f))throw Error("Broken FK "+f)}
-return {title:"Portfolio Projects — PostgreSQL",database:"postgresql",tables,relationships:relations,notes:[],subjectAreas:[],types:[],enums:[],views:[],sqlHeader:"",transform:{pan:{x:20,y:20},zoom:0.5}};
+return {title:"Portfolio Projects - PostgreSQL",database:"postgresql",tables,relationships:relations,notes:[],subjectAreas:[],types:[],enums:[],views:[],sqlHeader:"",transform:{pan:{x:20,y:20},zoom:0.5}};
 }
 const diagram=convert(readFileSync("schema.dbml","utf8"));
 writeFileSync("schema.drawdb.json",JSON.stringify(diagram,null,2)+"\n");
