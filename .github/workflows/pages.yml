@@ -14,13 +14,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - uses: actions/setup-dotnet@v4
         with:
-          enablement: true
+          dotnet-version: '9.0.x'
       - run: |
+          dotnet tool install --global SchemaMagic
           mkdir public
-          cp index.html public/
-          sudo apt-get update -qq && sudo apt-get install -y graphviz
-          dot -Tsvg schema.dot -o public/schema.svg
+          schemamagic PortfolioDbContext.cs --output public/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
