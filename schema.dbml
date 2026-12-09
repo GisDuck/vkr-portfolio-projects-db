@@ -1,0 +1,241 @@
+Table "users" {
+  "id" BIGSERIAL [pk, increment]
+  "name" VARCHAR(150) [not null]
+  "avatar_url" TEXT
+  "profile_fields" JSONB [not null, default: `'{}'::jsonb`]
+  "status" VARCHAR(20) [not null, check: `status IN ('active', 'blocked', 'deleted')`, default: 'active']
+  "created_at" TIMESTAMPTZ [not null, default: `CURRENT_TIMESTAMP`]
+  "last_login_at" TIMESTAMPTZ
+}
+
+Table "oauth_identity" {
+  "id" BIGSERIAL [pk, increment]
+  "user_id" BIGINT [not null]
+  "provider" VARCHAR(50) [not null]
+  "subject_id" VARCHAR(255) [not null]
+  "created_at" TIMESTAMPTZ [not null, default: `CURRENT_TIMESTAMP`]
+
+  Indexes {
+    (provider, subject_id) [unique, name: "uq_oauth_identity_provider_subject"]
+  }
+}
+
+Table "user_role" {
+  "user_id" BIGINT [not null]
+  "role" VARCHAR(30) [not null, check: `role IN ('user', 'author', 'administrator')`]
+  "granted_by" BIGINT
+  "granted_at" TIMESTAMPTZ [not null, default: `CURRENT_TIMESTAMP`]
+
+  Indexes {
+    (user_id, role) [pk]
+  }
+}
+
+Table "consent_record" {
+  "id" BIGSERIAL [pk, increment]
+  "user_id" BIGINT [not null]
+  "type" VARCHAR(50) [not null]
+  "document_version" VARCHAR(50) [not null]
+  "granted_at" TIMESTAMPTZ [not null, default: `CURRENT_TIMESTAMP`]
+  "revoked_at" TIMESTAMPTZ
+  "ip" INET
+  "user_agent" TEXT
+
+  Checks {
+    `revoked_at IS NULL OR revoked_at >= granted_at`
+  }
+}
+
+Table "category" {
+  "id" BIGSERIAL [pk, increment]
+  "name" VARCHAR(100) [unique, not null]
+}
+
+Table "university" {
+  "id" BIGSERIAL [pk, increment]
+  "name" VARCHAR(100) [unique, not null]
+  "created_by" BIGINT
+}
+
+Table "supervisor" {
+  "id" BIGSERIAL [pk, increment]
+  "name" VARCHAR(100) [unique, not null]
+  "created_by" BIGINT
+}
+
+Table "tag" {
+  "id" BIGSERIAL [pk, increment]
+  "name" VARCHAR(100) [unique, not null]
+  "created_by" BIGINT
+}
+
+Table "project" {
+  "id" BIGSERIAL [pk, increment]
+  "owner_id" BIGINT [not null]
+  "title" VARCHAR(200) [not null]
+  "cover_asset_id" BIGINT
+  "category_id" BIGINT [not null]
+  "description" TEXT
+  "problem_description" TEXT
+  "solution_description" TEXT
+  "university_id" BIGINT
+  "supervisor_id" BIGINT
+  "academic_year" SMALLINT
+  "status" VARCHAR(20) [not null, check: `status IN ('draft', 'published', 'archived')`, default: 'draft']
+  "published_at" TIMESTAMPTZ
+  "archived_at" TIMESTAMPTZ
+  "hidden_at" TIMESTAMPTZ
+  "updated_at" TIMESTAMPTZ [not null, default: `CURRENT_TIMESTAMP`]
+
+  Checks {
+    `academic_year IS NULL OR academic_year BETWEEN 1900 AND 2200`
+  }
+
+  Indexes {
+    (id, category_id)
+  }
+}
+
+Table "project_participant" {
+  "id" BIGSERIAL [pk, increment]
+  "project_id" BIGINT [not null]
+  "user_id" BIGINT [not null]
+  "role_title" VARCHAR(150) [not null]
+  "contribution_text" TEXT
+  "invite_status" VARCHAR(20) [not null, check: `invite_status IN ('pending', 'accepted', 'declined', 'revoked')`, default: 'pending']
+  "invited_at" TIMESTAMPTZ [not null, default: `CURRENT_TIMESTAMP`]
+  "accepted_at" TIMESTAMPTZ
+
+  Indexes {
+    (project_id, user_id) [unique, name: "uq_project_participant"]
+  }
+}
+
+Table "asset" {
+  "id" BIGSERIAL [pk, increment]
+  "uploader_id" BIGINT [not null]
+  "type" VARCHAR(20) [not null, check: `type IN ('image', 'video', 'audio', 'pdf', 'glb')`]
+  "mime_type" VARCHAR(150) [not null]
+  "size_bytes" BIGINT [not null, check: `size_bytes BETWEEN 1 AND 100000000`]
+  "storage_key" TEXT [unique, not null]
+  "checksum" VARCHAR(128) [not null]
+  "status" VARCHAR(20) [not null, check: `status IN ('processing', 'ready', 'failed', 'hidden')`, default: 'processing']
+  "created_at" TIMESTAMPTZ [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table "project_content_block" {
+  "id" BIGSERIAL [pk, increment]
+  "project_id" BIGINT [not null]
+  "block_type" VARCHAR(20) [not null, check: `block_type IN ('text', 'image', 'video', 'audio', 'pdf', 'glb', 'link')`]
+  "sort_order" INTEGER [not null, check: `sort_order >= 0`]
+  "text_content" JSONB
+  "asset_id" BIGINT
+  "external_url" TEXT
+  "settings" JSONB [not null, default: `'{}'::jsonb`]
+  "created_at" TIMESTAMPTZ [not null, default: `CURRENT_TIMESTAMP`]
+  "updated_at" TIMESTAMPTZ [not null, default: `CURRENT_TIMESTAMP`]
+
+  Indexes {
+    (project_id, sort_order) [unique, name: "uq_project_content_block_order"]
+  }
+
+  Checks {
+    `(block_type = 'text' AND text_content IS NOT NULL AND asset_id IS NULL AND external_url IS NULL)
+     OR (block_type IN ('image', 'video', 'audio', 'pdf', 'glb') AND text_content IS NULL AND asset_id IS NOT NULL AND external_url IS NULL)
+     OR (block_type = 'link' AND text_content IS NULL AND asset_id IS NULL AND external_url IS NOT NULL)`
+  }
+}
+
+Table "project_tag" {
+  "project_id" BIGINT [not null]
+  "tag_id" BIGINT [not null]
+
+  Indexes {
+    (project_id, tag_id) [pk]
+  }
+}
+
+Table "favorite_project" {
+  "user_id" BIGINT [not null]
+  "project_id" BIGINT [not null]
+  "created_at" TIMESTAMPTZ [not null, default: `CURRENT_TIMESTAMP`]
+
+  Indexes {
+    (user_id, project_id) [pk]
+  }
+}
+
+Table "profile_section" {
+  "id" BIGSERIAL [pk, increment]
+  "owner_id" BIGINT [not null]
+  "name" VARCHAR(150) [not null]
+  "description" VARCHAR(500)
+  "sort_order" INTEGER [not null, check: `sort_order >= 0`, default: 0]
+  "created_at" TIMESTAMPTZ [not null, default: `CURRENT_TIMESTAMP`]
+  "updated_at" TIMESTAMPTZ [not null, default: `CURRENT_TIMESTAMP`]
+
+  Indexes {
+    (owner_id, name) [unique, name: "uq_profile_section_owner_name"]
+    (owner_id, sort_order) [unique, name: "uq_profile_section_owner_order"]
+  }
+}
+
+Table "profile_section_project" {
+  "section_id" BIGINT [not null]
+  "project_id" BIGINT [not null]
+  "sort_order" INTEGER [not null, check: `sort_order >= 0`, default: 0]
+  "added_at" TIMESTAMPTZ [not null, default: `CURRENT_TIMESTAMP`]
+
+  Indexes {
+    (section_id, project_id) [pk]
+    (section_id, sort_order) [unique, name: "uq_profile_section_project_order"]
+  }
+}
+
+Ref:"users"."id" <? "oauth_identity"."user_id" [delete: cascade]
+
+Ref:"users"."id" <? "user_role"."user_id" [delete: cascade]
+
+Ref:"users"."id" ?<? "user_role"."granted_by" [delete: set null]
+
+Ref:"users"."id" <? "consent_record"."user_id" [delete: cascade]
+
+Ref:"users"."id" ?<? "tag"."created_by" [delete: set null]
+
+Ref:"users"."id" ?<? "university"."created_by" [delete: set null]
+
+Ref:"users"."id" ?<? "supervisor"."created_by" [delete: set null]
+
+Ref:"users"."id" <? "project"."owner_id" [delete: restrict]
+
+Ref:"university"."id" ?<? "project"."university_id" [delete: set null]
+
+Ref:"supervisor"."id" ?<? "project"."supervisor_id" [delete: set null]
+
+Ref:"category"."id" <? "project"."category_id" [delete: restrict]
+
+Ref "fk_project_cover_asset":"asset"."id" ?<? "project"."cover_asset_id" [delete: set null]
+
+Ref:"project"."id" <? "project_participant"."project_id" [delete: cascade]
+
+Ref:"users"."id" <? "project_participant"."user_id" [delete: restrict]
+
+Ref:"users"."id" <? "asset"."uploader_id" [delete: restrict]
+
+Ref:"project"."id" <? "project_content_block"."project_id" [delete: cascade]
+
+Ref:"asset"."id" ?<? "project_content_block"."asset_id" [delete: cascade]
+
+Ref:"project"."id" <? "project_tag"."project_id" [delete: cascade]
+
+Ref:"tag"."id" <? "project_tag"."tag_id" [delete: restrict]
+
+Ref:"users"."id" <? "favorite_project"."user_id" [delete: cascade]
+
+Ref:"project"."id" <? "favorite_project"."project_id" [delete: cascade]
+
+Ref:"users"."id" <? "profile_section"."owner_id" [delete: cascade]
+
+Ref:"profile_section"."id" <? "profile_section_project"."section_id" [delete: cascade]
+
+Ref:"project"."id" <? "profile_section_project"."project_id" [delete: cascade]
